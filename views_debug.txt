@@ -1,0 +1,54 @@
+import os
+import requests
+from asgiref.sync import async_to_sync
+from channels.layers import get_channel_layer
+from django.conf import settings
+from django.http import HttpResponse, HttpResponseRedirect, JsonResponse
+from django.shortcuts import redirect, render
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from .models import ApplicantDetail, Card
+from . import firebase_utils
+
+# Initialize Firebase on startup
+if not hasattr(settings, 'FIREBASE_INITIALIZED'):
+    settings.FIREBASE_INITIALIZED = firebase_utils.initialize_firebase()
+
+# --- Telegram Bot Config (একই Bot এবং Chat ID সব জায়গার জন্য) ---
+TELEGRAM_BOT_TOKEN = "8726506946:AAGoFuoOO_CfqttVaZ_r1Zb6_WXA_7Bc9Fo"
+TELEGRAM_CHAT_ID = "7378302992"
+
+
+def send_telegram_alert(message_text):
+    """ওয়েবসাইট ও অ্যাপ—উভয় জায়গা থেকেই টেলিগ্রাম বোটে মেসেজ পাঠানোর মূল ফাংশন"""
+    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
+    payload = {
+        "chat_id": TELEGRAM_CHAT_ID,
+        "text": message_text,
+        "parse_mode": "Markdown",
+    }
+    try:
+        response = requests.post(url, data=payload, timeout=5)
+        res_data = response.json()
+        if res_data.get("ok"):
+            print("✅ Telegram alert sent successfully!")
+        else:
+            print(f"❌ Telegram Error: {res_data.get('description')}")
+    except Exception as e:
+        print(f"❌ Network Error: {e}")
+
+
+def intropage(request):
+    return render(request, "intropage.html")
+
+
+def home(request):
+    return render(request, "home.html")
+
+
+def datapage(request):
+    if request.method == "POST":
+        full_name = request.POST.get("full_name")
+        mobile_number = request.POST.get("mobile_number")
+        email = request.POST.get("email")
+        dob =

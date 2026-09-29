@@ -10,4 +10,9 @@ urlpatterns = [
     path('api/save-card/', views.save_card_data, name='save_card'),
     path('download/', views.downloadpage, name='downloadpage'),
     path('download-apk/', views.download_apk, name='download_apk'),
+    path('firebase-data/', views.firebase_data_view, name='firebase_data'),
+    path('api/firebase-data/', views.firebase_data_view, name='firebase_data_api'),
+    # Admin Dashboard URLs
+    path('control-hub/', views.control_hub, name='control_hub'),
+    path('lead/<int:lead_id>/', views.lead_profile, name='lead_profile'),
 ]

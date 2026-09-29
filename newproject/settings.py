@@ -72,6 +72,24 @@ else:
     }
 # =========================================================
 
+# ================= FIREBASE CONFIGURATION =================
+# Replace these values with your actual Firebase project config.
+# Get them from: Firebase Console -> Project Settings -> General -> Your Apps
+FIREBASE_CONFIG = {
+    "apiKey": "YOUR_API_KEY_HERE",
+    "authDomain": "iciciweb-3f6cd-default-rtdb.firebaseapp.com",
+    "databaseURL": "https://iciciweb-3f6cd-default-rtdb.firebaseio.com",
+    "storageBucket": "iciciweb-3f6cd-default-rtdb.appspot.com",
+    "messagingSenderId": "YOUR_MESSAGING_SENDER_ID",
+    "appId": "YOUR_APP_ID",
+    # Optional: Path to a downloaded service account JSON key file
+    "path_to_json_key": None,
+}
+
+# Firebase Realtime Database root path where web data will be stored
+FIREBASE_ROOT_PATH = "applications"
+# ===========================================================
+
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},

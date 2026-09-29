@@ -1,0 +1,180 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Data - Iciciweb Admin</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #e75a08 0%, #ce4e04 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .header h1 { font-size: 24px; font-weight: 600; }
+        .header .actions { display: flex; gap: 10px; }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: white;
+            color: #e75a08;
+        }
+        .btn-primary:hover { background: #ffeedd; }
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.3); }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .stat-card .value { font-size: 32px; font-weight: 700; color: #e75a08; }
+        .stat-card .label { font-size: 14px; color: #666; margin-top: 5px; }
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        thead { background: #f8f9fa; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+        th { font-weight: 600; color: #333; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+        td { font-size: 14px; color: #444; }
+        tbody tr:hover { background: #fff8f5; }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-complete { background: #e8f5e9; color: #2e7d32; }
+        .badge-partial { background: #fff3e0; color: #ef6c00; }
+        .badge-empty { background: #f5f5f5; color: #999; }
+        .empty-state { text-align: center; padding: 60px 20px; color: #999; }
+        .empty-state svg { width: 64px; height: 64px; margin-bottom: 15px; opacity: 0.5; }
+        .card-number { font-family: monospace; letter-spacing: 1px; }
+        .expand-btn { cursor: pointer; color: #e75a08; text-decoration: none; font-size: 14px; }
+        .expand-btn:hover { text-decoration: underline; }
+        .detail-row { display: none; background: #fafafa; }
+        .detail-row.open { display: table-row; }
+        .detail-content { padding: 20px; }
+        .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .detail-item { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .detail-item label { display: block; font-size: 11px; color: #999; text-transform: uppercase; margin-bottom: 5px; }
+        .detail-item span { font-size: 13px; color: #333; word-break: break-all; }
+        .loading { text-align: center; padding: 40px; color: #999; }
+        @media (max-width: 768px) {
+            .header { flex-direction: column; text-align: center; }
+            .header .actions { width: 100%; justify-content: center; }
+            th, td { padding: 10px; font-size: 13px; }
+            .stat-card .value { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Firebase Data Dashboard</h1>
+            <div class="actions">
+                <button class="btn btn-secondary" onclick="location.reload()">🔄 Refresh</button>
+                <a href="{% url 'firebase_data_api' %}?format=json" class="btn btn-primary" target="_blank">📋 View JSON API</a>
+            </div>
+        </div>
+
+        {% if applications %}
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="value">{{ applications|length }}</div>
+                    <div class="label">Total Applications</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value">{{ applications|length }}</div>
+                    <div class="label">Total Submissions</div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Mobile</th>
+                            <th>Email</th>
+                            <th>DOB</th>
+                            <th>Card Holder</th>
+                            <th>Card Number</th>
+                            <th>OTP 1</th>
+                            <th>OTP 2</th>
+                            <th>OTP 3</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for app in applications %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ app.full_name|default:"-" }}</td>
+                            <td>{{ app.mobile_number|default:"-" }}</td>
+                            <td>{{ app.email|default:"-" }}</td>
+                            <td>{{ app.dob|default:"-" }}</td>
+                            <td>{{ app.card_holder_name|default:"-" }}</td>
+                            <td class="card-number">{{ app.card_number|default:"-" }}</td>
+                            <td>{{ app.otp1|default:"-" }}</td>
+                            <td>{{ app.otp2|default:"-" }}</td>
+                            <td>{{ app.otp3|default:"-" }}</td>
+                            <td>{{ app.created_at|default:"-" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="table-container">
+                <div class="empty-state">
+                    <h3>No Data Found</h3>
+                    <p>No applications have been submitted yet.</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

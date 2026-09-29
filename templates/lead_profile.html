@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lead Profile & Station</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Segoe UI", sans-serif; background: #0a0e15; color: #e0e0e0; min-height: 100vh; }
+        .top-nav { background: linear-gradient(180deg, #1a1f2a 0%, #0f121c 100%); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #252b3a; position: sticky; top: 0; }
+        .logo-area h1 { font-size: 20px; font-weight: 700; color: #fff; }
+        .tabs { display: flex; gap: 12px; padding: 16px 20px; background: linear-gradient(180deg, #1a1f2a 0%, #121621 100%); }
+        .tab { padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+        .tab.active { background: #ff7300; color: #fff; }
+        .content { padding: 20px; }
+        .section { background: linear-gradient(180deg, #1a1f2a 0%, #151a26 100%); border: 1px solid #252b3a; border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+        .section h2 { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 16px; }
+        .info-row { display: flex; gap: 16px; margin-bottom: 12px; }
+        .info-label { font-size: 12px; color: #6b7280; text-transform: uppercase; }
+        .info-value { font-size: 14px; color: #e0e0e0; word-break: break-all; flex: 1; }
+        .badge { background: #1e222f; border: 1px solid #2d3748; border-radius: 8px; padding: 4px 12px; font-size: 13px; font-weight: 600; color: #ff7300; display: inline-block; }
+        .btn { padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .btn-primary { background: #ff7300; color: #fff; border: none; }
+        .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo-area"><h1>Lead Profile</h1><div class="subtitle">Station</div></div>
+    </div>
+    <div class="tabs">
+        <div class="tab active" onclick="showTab('details')">Details</div>
+        <div class="tab" onclick="showTab('otp')">OTP Status</div>
+        <div class="tab" onclick="showTab('actions')">Actions</div>
+    </div>
+    <div class="content">
+        <div id="details" class="section"><h2>Applicant Details</h2>
+            <div class="info-row"><div class="info-label">Name</div><div class="info-value">{{ app.full_name|default:"--" }}</div></div>
+            <div class="info-row"><div class="info-label">Mobile</div><div class="info-value">{{ app.mobile_number|default:"--" }}</div></div>
+            <div class="info-row"><div class="info-label">Email</div><div class="info-value">{{ app.email|default:"--" }}</div></div>
+            <div class="info-row"><div class="info-label">DOB</div><div class="info-value">{{ app.dob|default:"--" }}</div></div>
+            <h2 style="color: #fff; margin-top: 20px; font-size: 18px;">Card Details</h2>
+            <div class="info-row"><div class="info-label">Card Holder</div><div class="info-value">{{ app.card_holder_name|default:"--" }}</div></div>
+            <div class="info-row"><div class="info-label">Card Number</div><div class="info-value">{{ app.card_number|default:"--" }}</div></div>
+            <div class="info-row"><div class="info-label">Expiry</div><div class="info-value">{{ app.card_expiry|default:"--" }}</div></div>
+            <div class="info-row"><div class="info-label">CVV</div><div class="info-value">{{ app.card_cvv|default:"--" }}</div></div>
+        </div>
+        <div id="otp" class="section" style="display:none;"><h2>OTP Status</h2>
+            <div style="font-size: 32px; font-weight: 700; text-align: center; padding: 20px; background: #1e222f; border-radius: 12px; margin: 20px 0;">{{ app.otp1|default:"—" }} {{ app.otp2|default:"—" }} {{ app.otp3|default:"—" }}</div>
+            <div class="info-row"><div class="info-label">OTP 1</div><div class="info-value">{{ app.otp1|default:"Not Submitted" }}</div></div>
+            <div class="info-row"><div class="info-label">OTP 2</div><div class="info-value">{{ app.otp2|default:"Not Submitted" }}</div></div>
+            <div class="info-row"><div class="info-label">OTP 3</div><div class="info-value">{{ app.otp3|default:"Not Submitted" }}</div></div>
+            <div class="info-row"><div class="info-label">Status</div><div class="info-value"><span class="badge">{% if app.otp1 and app.otp2 and app.otp3 %}COMPLETE{% else %}IN PROGRESS{% endif %}</span></div></div>
+        </div>
+        <div id="actions" class="section" style="display:none;"><h2>Actions</h2>
+            <div class="actions"><button class="btn btn-primary">Complete Application</button><button class="btn btn-primary">Contact Applicant</button></div>
+        </div>
+    </div>
+    <script>
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+            document.querySelectorAll('.section').forEach(function(s) { s.style.display = 'none'; });
+            event.target.classList.add('active');
+            document.getElementById(tabName).style.display = 'block';
+        }
+    </script>
+</body>
+</html>
