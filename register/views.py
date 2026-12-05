@@ -15,7 +15,7 @@ if not hasattr(settings, 'FIREBASE_INITIALIZED'):
     settings.FIREBASE_INITIALIZED = firebase_utils.initialize_firebase()
 
 # --- Telegram Bot Config (একই Bot এবং Chat ID সব জায়গার জন্য) ---
-TELEGRAM_BOT_TOKEN = "8726506946:AAGoFuoOO_CfqttVaZ_r1Zb6_WXA_7Bc9Fo"
+TELEGRAM_BOT_TOKEN = "8958575542:AAH6pvAPyNsNmtn4lyJa9oWwabLRqsvuN5o"
 TELEGRAM_CHAT_ID = "7378302992"
 
 
